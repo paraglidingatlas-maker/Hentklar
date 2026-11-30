@@ -43,6 +43,6 @@ The page is a finished design with placeholder business data. These must be repl
 1. **Products and prices.** The range and prices are examples, not real stock.
 2. **Photos.** The product photos are borrowed manufacturer and third-party images, edited to show the Hentklar logo on the screens. Replace them with own photos or licensed images.
 3. **Terms in the copy.** Opening hours, the 14:00 cut-off, three-day minimum, discounts, deletion confirmation and damage terms are assumptions.
-4. **Pickup address.** The footer says "Økern, Oslo" with no street address.
+4. **Pickup address.** Økernveien 145, 0580 Oslo (set 30 Nov 2026).
 5. **Booking form.** "Send forespørsel" opens the visitor's email program with the request filled in. Swap this for a form backend or booking system when one exists.
 6. **Legal pages.** `leievilkar.html` and `personvern.html` are drafts built on the assumed terms in point 3. Dataspesialisten must review and approve them.
