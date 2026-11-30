@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 body{margin:0}
-html{scroll-behavior:smooth}section{scroll-margin-top:64px}
+section{scroll-margin-top:64px}.lenis section{scroll-margin-top:0}
 a{color:inherit;text-decoration:none}a:hover{opacity:.72}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 input,select,button{font:inherit;color:inherit}
@@ -32,11 +32,43 @@ button{cursor:pointer}
 .lift{transition:transform .25s}.lift:hover{transform:translateY(-4px)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mq{animation:mq 38s linear infinite}
-.rvon .rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.rvon .rv.seen{opacity:1;transform:none}
 #heroimg{transition:transform .12s linear;transform-origin:50% 60%}
 @media (max-width:760px){.hnav,.hphone{display:none!important}header{padding:10px 16px!important;flex-wrap:nowrap!important}.hcta{padding:11px 16px!important;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.in,.pulse,.mq{animation:none}.lift:hover{transform:none}}
+:root{--e:cubic-bezier(.16,1,.3,1)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.mo .rv{opacity:0;transform:translateY(36px);transition:opacity 1.2s var(--e),transform 1.2s var(--e)}
+.mo .rv.seen{opacity:1;transform:none}
+.rhi{display:block}
+.mo .rh .rhi{clip-path:inset(100% 0 0 0);transform:translateY(36px);transition:clip-path 1.2s var(--e),transform 1.2s var(--e);transition-delay:inherit}
+.mo .rh.seen .rhi{clip-path:inset(-25% -5% -25% -5%);transform:none}
+.mo .rp{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s var(--e)}
+.mo .rp img{transform:scale(1.14);transition:transform 1.6s var(--e)}
+.mo .rp.seen{clip-path:inset(0 0 0 0)}
+.mo .rp.seen img{transform:none}
+.hg{background:#FFFFFF}
+.hg-pin{padding:104px 0 80px;display:flex;flex-direction:column;gap:36px}
+.hg-head{max-width:1200px;width:100%;box-sizing:border-box;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.hg-head h2{margin:0;font-size:clamp(34px,5vw,60px);line-height:1.05;font-weight:600;letter-spacing:-.045em}
+.hg-count{font-size:15px;font-weight:500;color:#5C5C5C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hg-view{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hg-view::-webkit-scrollbar{display:none}
+.hg-track{display:flex;gap:24px;padding:0 24px;width:max-content}
+.hg-card{flex:0 0 auto;width:min(78vw,560px);scroll-snap-align:center;display:flex;flex-direction:column;gap:16px}
+.hg-img{height:min(50vh,420px);min-height:230px;box-sizing:border-box;padding:36px;border-radius:28px;background:#F5F5F7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hg-img img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.hg-dark{background:#0A0A0A;color:#FFFFFF;align-items:flex-end;justify-content:flex-start;font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.hg-dark i{font-style:normal;color:#2BD67B}
+.hg-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:0 6px}
+.hg-name{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.hg-from{font-size:15px;color:#3D3D3D}
+.hg-line{max-width:1152px;width:calc(100% - 48px);margin:0 auto;height:2px;background:#E6E6E6}
+#hgBar{height:100%;background:#0A0A0A;transform-origin:0 50%;transform:scaleX(.2)}
+.hg.pinned .hg-pin{position:sticky;top:0;height:100vh;box-sizing:border-box;justify-content:center;padding:84px 0 40px;overflow:hidden}
+.hg.pinned .hg-view{overflow:visible;scroll-snap-type:none}
+.hg.pinned .hg-track{will-change:transform}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -73,7 +105,7 @@ button{cursor:pointer}
 </section>
 
 <section style="padding: 88px 24px 104px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 48px">
+<div data-rg style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 48px">
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #3D3D3D; padding-top: 22px">
 <h2 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Samme dag.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #C9C9C9">Bestill før kl. 14 på hverdager, så står maskinene klare på Økern samme dag.</p>
@@ -90,8 +122,27 @@ button{cursor:pointer}
 </section>
 </div>
 
+<section id="galleri" class="hg" aria-label="Kategorier">
+<div class="hg-pin">
+<div class="hg-head">
+<h2>Fem kategorier. Én henting.</h2>
+<div class="hg-count" aria-hidden="true"><span id="hgNow">01</span> / 05</div>
+</div>
+<div class="hg-view" tabindex="0" aria-label="Kategorier, rull sidelengs">
+<div class="hg-track" id="hgTrack">
+<a class="hg-card" href="#utvalg" data-cat="baerbar"><div class="hg-img rp"><img src="assets/elitebook.webp" alt="HP EliteBook 840 G7"></div><div class="hg-meta"><span class="hg-name">Bærbar</span><span class="hg-from">Fra 109 kr per dag</span></div></a>
+<a class="hg-card" href="#utvalg" data-cat="stasjonaer"><div class="hg-img rp"><img src="assets/elitedesk-mini.webp" alt="HP EliteDesk 800 G6 Mini"></div><div class="hg-meta"><span class="hg-name">Stasjonær</span><span class="hg-from">Fra 89 kr per dag</span></div></a>
+<a class="hg-card" href="#utvalg" data-cat="gaming"><div class="hg-img rp"><img src="assets/gaming.webp" alt="Lenovo Legion 5 og HP Omen 25L"></div><div class="hg-meta"><span class="hg-name">Gaming</span><span class="hg-from">Fra 249 kr per dag</span></div></a>
+<a class="hg-card" href="#utvalg" data-cat="arbeid"><div class="hg-img rp"><img src="assets/thinkpad.webp" alt="Lenovo ThinkPad arbeidsstasjon"></div><div class="hg-meta"><span class="hg-name">Arbeidsstasjon</span><span class="hg-from">Fra 269 kr per dag</span></div></a>
+<a class="hg-card" href="#utvalg" data-cat="tilbehor"><div class="hg-img hg-dark rp"><span>Skjerm<br>og tilbehør<i>.</i></span></div><div class="hg-meta"><span class="hg-name">Skjerm og tilbehør</span><span class="hg-from">Fra 15 kr per dag</span></div></a>
+</div>
+</div>
+<div class="hg-line" aria-hidden="true"><div id="hgBar"></div></div>
+</div>
+</section>
+
 <section id="utvalg" style="padding: 112px 24px">
-<div class="rv" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div data-rg style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; text-align: center">
 <h2 style="margin: 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -0.045em">Finn riktig maskin.</h2>
 <p style="margin: 0; font-size: 18px; color: #3D3D3D">Velg kategori. Alle priser er eks. mva.</p>
@@ -113,7 +164,7 @@ button{cursor:pointer}
 </section>
 
 <section id="slik" style="padding: 104px 24px; background: #F5F5F7">
-<div class="rv" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div data-rg style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
 <h2 style="margin: 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; text-align: center">Tre steg. Ferdig.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 48px">
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #0A0A0A; padding-top: 20px">
@@ -136,7 +187,7 @@ button{cursor:pointer}
 </section>
 
 <section id="bruk" style="padding: 112px 24px">
-<div class="rv" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div data-rg style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <h2 style="margin: 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; text-align: center">Til alt som har en sluttdato.</h2>
 <div aria-hidden="true" style="overflow: hidden">
 <div class="mq" style="display: flex; width: max-content; font-size: clamp(52px, 8vw, 116px); line-height: 1.1; font-weight: 600; letter-spacing: -0.05em; color: #DCDCDC; white-space: nowrap">
@@ -165,7 +216,7 @@ button{cursor:pointer}
 </section>
 
 <section id="bestill" style="padding: 112px 24px; background: #0A0A0A; color: #FFFFFF">
-<div class="rv" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<div data-rg style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -0.045em">Sjekk tilgjengelighet<span style="color: #2BD67B">.</span></h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #C9C9C9">Velg maskin, antall og dager, så ser du prisen med en gang. Vi bekrefter hentetid innen én time i arbeidstiden.</p>
@@ -197,7 +248,7 @@ button{cursor:pointer}
 </section>
 
 <section id="bedrift" style="padding: 112px 24px">
-<div class="rv" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px 72px">
+<div data-rg style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px 72px">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 24px">
 <h2 style="margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.04em">Alltid inkludert.</h2>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 18px">
@@ -220,7 +271,7 @@ button{cursor:pointer}
 </section>
 
 <section id="om" style="padding: 0 24px 112px">
-<div class="rv" style="max-width: 1200px; margin: 0 auto; border-top: 1px solid #0A0A0A; padding-top: 48px; display: flex; flex-wrap: wrap; gap: 32px 72px">
+<div data-rg style="max-width: 1200px; margin: 0 auto; border-top: 1px solid #0A0A0A; padding-top: 48px; display: flex; flex-wrap: wrap; gap: 32px 72px">
 <h2 style="flex: 1 1 340px; margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.04em">Levert av Dataspesialisten.</h2>
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3D3D3D">Hentklar er en tjeneste fra Dataspesialisten AS i Oslo. Vi selger og utfører service på datamaskiner og mobiltelefoner, og gir bedrifter råd om utstyr, oppsett og drift.</p>
@@ -234,7 +285,7 @@ button{cursor:pointer}
 </section>
 
 <section id="sporsmal" style="padding: 96px 24px; background: #F5F5F7">
-<div class="rv" style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div data-rg style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <h2 style="margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.04em; text-align: center">Spørsmål og svar.</h2>
 <div style="display: flex; flex-direction: column">
 <details open style="padding: 22px 0; border-top: 1px solid #D6D6D6">
@@ -290,6 +341,7 @@ button{cursor:pointer}
 </footer>
 
 </div>
+<script src="assets/lenis.min.js"></script>
 <script>
 (function () {
   'use strict';
@@ -435,22 +487,132 @@ button{cursor:pointer}
   function renderLive() { $('live').textContent = liveText(); }
 
   function initMotion() {
-    var img = $('heroimg');
-    if (img) {
-      window.addEventListener('scroll', function () {
-        var t = Math.min(1, (window.scrollY || 0) / 700);
-        img.style.transform = 'scale(' + (1 + 0.1 * t) + ')';
-      }, { passive: true });
+    var root = document.documentElement;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var HEADER = 70;
+    var lenis = null;
+
+    // 1. Smooth scrolling (skipped when the visitor asks for reduced motion).
+    if (!reduce && typeof window.Lenis === 'function') {
+      lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, autoRaf: true });
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+        if (!a) return;
+        var id = a.getAttribute('href');
+        var target = id.length > 1 ? document.querySelector(id) : null;
+        if (!target) return;
+        ev.preventDefault();
+        lenis.scrollTo(target, { offset: id === '#top' ? -200 : -HEADER, duration: 1.6, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+      });
     }
-    if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var onScrollFns = [];
+    var onScroll = function () { for (var i = 0; i < onScrollFns.length; i++) onScrollFns[i](); };
+    if (lenis) lenis.on('scroll', onScroll);
+    else if (!reduce) window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Hero laptop grows slightly while scrolling past it.
+    var hero = $('heroimg');
+    if (hero && !reduce) {
+      onScrollFns.push(function () {
+        var t = Math.min(1, (window.scrollY || 0) / 700);
+        hero.style.transform = 'scale(' + (1 + 0.1 * t) + ')';
+      });
+    }
+
+    // 3. Horizontal gallery: pinned on desktop with a mouse or trackpad, swipe row elsewhere.
+    var hg = $('galleri');
+    var track = $('hgTrack');
+    var view = hg.querySelector('.hg-view');
+    var cards = Array.prototype.slice.call(track.children);
+    var n = cards.length;
+    var setProgress = function (index, p) {
+      $('hgNow').textContent = ('0' + (index + 1)).slice(-2);
+      $('hgBar').style.transform = 'scaleX(' + (1 / n + p * (1 - 1 / n)) + ')';
+    };
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { state.cat = c.getAttribute('data-cat'); renderCatalogue(); });
+    });
+    var pinOK = !reduce && window.matchMedia && window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
+    if (pinOK) {
+      hg.classList.add('pinned');
+      var maxShift = 0;
+      var update = function () {
+        var p = maxShift ? Math.min(1, Math.max(0, -hg.getBoundingClientRect().top / maxShift)) : 0;
+        track.style.transform = 'translate3d(' + (-p * maxShift) + 'px,0,0)';
+        setProgress(Math.round(p * (n - 1)), p);
+      };
+      var measure = function () {
+        maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
+        hg.style.height = (window.innerHeight + maxShift) + 'px';
+        if (lenis) lenis.resize();
+        update();
+      };
+      onScrollFns.push(update);
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      measure();
+    } else if ('IntersectionObserver' in window) {
+      var seenCard = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var i = cards.indexOf(e.target); setProgress(i, n > 1 ? i / (n - 1) : 0); }
+        });
+      }, { root: view, threshold: 0.6 });
+      cards.forEach(function (c) { seenCard.observe(c); });
+    }
+
+    // 2. Reveal on scroll, once per element. 4. Skipped entirely with reduced motion.
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var targets = [];
+    var add = function (node, cls, order) {
+      node.classList.add(cls);
+      node.style.transitionDelay = Math.min(order, 6) * 0.08 + 's';
+      if (cls === 'rh') {
+        // Clip an inner wrapper, so the observed heading itself stays measurable.
+        var inner = document.createElement('span');
+        inner.className = 'rhi';
+        while (node.firstChild) inner.appendChild(node.firstChild);
+        node.appendChild(inner);
+        targets.push(node);
+      } else if (cls === 'rp') {
+        watchPhoto(node);
+      } else {
+        targets.push(node);
+      }
+    };
+    // A photo is fully clipped before it is revealed, so its parent is observed instead.
+    var watchPhoto = function (node) {
+      var host = node.parentNode;
+      host._photos = (host._photos || []).concat(node);
+      if (targets.indexOf(host) < 0) targets.push(host);
+    };
+    var kids = function (node) { return Array.prototype.slice.call(node.children); };
+    var isRow = function (node) {
+      if (node.id || node.hasAttribute('aria-hidden') || node.children.length < 2) return false;
+      var d = window.getComputedStyle(node).display;
+      return d.indexOf('flex') >= 0 || d.indexOf('grid') >= 0;
+    };
+    var place = function (node, order) {
+      if (node.tagName === 'H2') { add(node, 'rh', order); return; }
+      if (node.id === 'catImgTile') { add(node, 'rp', order); return; }
+      if (node.querySelector && node.querySelector('h2')) { kids(node).forEach(function (k, i) { place(k, order + i); }); return; }
+      if (isRow(node)) { kids(node).forEach(function (k, i) { place(k, i); }); return; }
+      add(node, 'rv', order);
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rg]'), function (group) {
+      kids(group).forEach(function (child, i) { place(child, i); });
+    });
+    add(hg.querySelector('h2'), 'rh', 0);
+    Array.prototype.forEach.call(hg.querySelectorAll('.rp'), watchPhoto);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        e.target.classList.add('seen');
+        (e.target._photos || []).forEach(function (ph) { ph.classList.add('seen'); });
+        io.unobserve(e.target);
       });
-    }, { threshold: 0.08 });
-    document.documentElement.classList.add('rvon');
-    Array.prototype.forEach.call(document.querySelectorAll('.rv'), function (n) { io.observe(n); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    root.classList.add('mo');
+    targets.forEach(function (node) { io.observe(node); });
   }
 
   renderCatalogue();

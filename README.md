@@ -9,7 +9,7 @@ The site is one static page with no build step and no dependencies.
 | Path | What it is |
 |---|---|
 | `index.html` | The whole site: markup, styles and script in one file |
-| `assets/` | Product photos, the tab icon and the home-screen icon |
+| `assets/` | Product photos, the tab icon, the home-screen icon and `lenis.min.js` (Lenis 1.3.29, smooth scrolling, self-hosted) |
 
 ## Run it
 
